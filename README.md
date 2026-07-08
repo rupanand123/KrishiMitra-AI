@@ -2,6 +2,7 @@
 ### Voice & SMS Agricultural Intelligence Platform
 
 **KrishiMitra AI** is a comprehensive full-stack intelligent agricultural advisor, specifically designed to empower rural and localized farming communities. It bridges the gap between complex digital data and practical agricultural insights through speech interaction, multi-lingual translation, localized SMS broadcasts, and computer-vision-based crop disease diagnosis.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/22bb7862-9f00-439d-9ce4-5fcf8e14da18" />
 
 ---
 
