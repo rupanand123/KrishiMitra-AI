@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Farmer": {
+      "title": "Farmer Profile",
+      "description": "Stores details of the registered farmer and their agricultural profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID of the farmer." },
+        "name": { "type": "string", "description": "Name of the farmer." },
+        "mobile": { "type": "string", "description": "Mobile number of the farmer." },
+        "language": { "type": "string", "description": "Preferred language for voice and SMS." },
+        "district": { "type": "string", "description": "District of the farm." },
+        "village": { "type": "string", "description": "Village of the farm." },
+        "farmSize": { "type": "number", "description": "Size of the farm in acres." },
+        "soilType": { "type": "string", "description": "Soil category of the farm." },
+        "soilPH": { "type": "number", "description": "Soil pH level." },
+        "nitrogen": { "type": "number", "description": "Nitrogen content (mg/kg)." },
+        "phosphorus": { "type": "number", "description": "Phosphorus content (mg/kg)." },
+        "potassium": { "type": "number", "description": "Potassium content (mg/kg)." },
+        "groundwaterDepth": { "type": "number", "description": "Groundwater level in meters." },
+        "irrigation": { "type": "string", "description": "Type of irrigation (Drip, Sprinkler, Rainfed, Borewell)." }
+      },
+      "required": ["uid", "name", "mobile", "language", "district", "village"]
+    },
+    "CropRecommendation": {
+      "title": "Crop Recommendation",
+      "description": "Saves crop recommendation outputs from the Gemini model.",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string", "description": "Reference to the farmer's uid." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the recommendation was created." },
+        "district": { "type": "string" },
+        "soilType": { "type": "string" },
+        "crops": {
+          "type": "array",
+          "description": "List of recommended crops with suitability."
+        }
+      },
+      "required": ["farmerId", "timestamp", "crops"]
+    },
+    "DiseaseDiagnosis": {
+      "title": "Disease Diagnosis Log",
+      "description": "Log of leaf diseases detected using the AI Crop Doctor.",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "diseaseName": { "type": "string" },
+        "confidence": { "type": "number" },
+        "organicSolution": { "type": "string" },
+        "chemicalSolution": { "type": "string" },
+        "severity": { "type": "string" }
+      },
+      "required": ["farmerId", "timestamp", "diseaseName", "confidence"]
+    },
+    "ExpertTicket": {
+      "title": "Expert Consultation Ticket",
+      "description": "Consultation tickets raised by farmers to agriculture officers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerName": { "type": "string" },
+        "farmerMobile": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "issue": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "voiceUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "expertResponse": { "type": "string" },
+        "resolvedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "farmerId", "timestamp", "issue", "status"]
+    }
+  },
+  "firestore": {
+    "/farmers/{farmerId}": {
+      "schema": "Farmer",
+      "description": "Farmer profiles keyed by uid."
+    },
+    "/farmers/{farmerId}/recommendations/{recId}": {
+      "schema": "CropRecommendation",
+      "description": "Saved crop recommendations for a farmer."
+    },
+    "/farmers/{farmerId}/diagnoses/{diagId}": {
+      "schema": "DiseaseDiagnosis",
+      "description": "Saved leaf disease diagnoses for a farmer."
+    },
+    "/tickets/{ticketId}": {
+      "schema": "ExpertTicket",
+      "description": "Expert consultation tickets visible to both farmers and admins."
+    }
+  }
+}

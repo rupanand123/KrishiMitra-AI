@@ -1,0 +1,6 @@
+{
+  "name": "KrishiMitra AI",
+  "description": "Voice & SMS Agricultural Intelligence Platform helping farmers with AI recommendations, crop disease analysis, and real-time weather and market insights.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
