@@ -29,6 +29,17 @@ const app = initializeApp(firebaseConfig);
 // Initialize Firestore with the specific database ID from config
 export const db = getFirestore(app, "ai-studio-e6619d3f-449c-419f-af41-0f6188429603");
 
+// Enable IndexedDB persistence for robust offline capabilities
+if (typeof window !== "undefined") {
+  enableIndexedDbPersistence(db).catch((err) => {
+    if (err.code === 'failed-precondition') {
+      console.warn("Firestore persistence failed-precondition (multiple tabs open?)");
+    } else if (err.code === 'unimplemented') {
+      console.warn("Firestore persistence not supported by this browser");
+    }
+  });
+}
+
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 

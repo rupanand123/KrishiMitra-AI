@@ -91,7 +91,11 @@ export default function Dashboard({ profile, onUpdateProfile }: DashboardProps) 
   };
 
   useEffect(() => {
-    fetchAIData();
+    const timer = setTimeout(() => {
+      fetchAIData();
+    }, 800);
+
+    return () => clearTimeout(timer);
   }, [profile.soilPH, profile.nitrogen, profile.phosphorus, profile.potassium, profile.irrigation]);
 
   // Audio reading function for weather advisory

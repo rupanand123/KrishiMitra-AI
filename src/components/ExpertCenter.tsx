@@ -14,10 +14,34 @@ export default function ExpertCenter({ profile }: ExpertCenterProps) {
   const [chatLanguage, setChatLanguage] = useState<FarmerProfile["language"]>(profile.language);
   const [chatbotQuery, setChatbotQuery] = useState("");
   const [chatHistory, setChatHistory] = useState<Array<{ role: "user" | "model"; text: string }>>([
-    { role: "model", text: "Namaste! I am your AI KrishiMitra. Ask me anything regarding soil preparation, weather alerts, plant disease diagnosis, or available seed subsidies in your selected language." }
+    { 
+      role: "model", 
+      text: "Hello! As your KrishiMitra Assistant, I'm providing this localized guidance since the main Gemini server is experiencing high traffic:\n\n1. **Crop Selection & Seeding**: Open the 'AI Crop Planner' to calculate seed quantities, costs, and a detailed step-by-step fertilizer calendar for your land.\n\n2. **Crop Diseases**: For leaf spots, rust, or wilts, capture a photo and upload it to 'AI Crop Doctor'. A quick organic remedy is spraying 1% Neem Oil mixed with water.\n\n3. **Mandi Rates & Schemes**: Tap the 'Market & Schemes' tab to examine live Mandi pricing forecasts and find government subsidies tailored specifically to your farm size.\n\nWhat specific crop or issue are you working on today?"
+    }
   ]);
   const [chatLoading, setChatLoading] = useState(false);
   const [voiceActive, setVoiceActive] = useState(false);
+
+  // Helper to render bold text and multi-line breaks beautifully
+  const renderMessageText = (text: string) => {
+    return text.split("\n").map((line, lineIdx) => {
+      const parts = line.split(/(\*\*.*?\*\*)/g);
+      return (
+        <div key={lineIdx} className={line.trim() === "" ? "h-2" : "min-h-[1.25rem]"}>
+          {parts.map((part, partIdx) => {
+            if (part.startsWith("**") && part.endsWith("**")) {
+              return (
+                <strong key={partIdx} className="font-extrabold text-emerald-300">
+                  {part.slice(2, -2)}
+                </strong>
+              );
+            }
+            return part;
+          })}
+        </div>
+      );
+    });
+  };
 
   // Tickets states
   const [tickets, setTickets] = useState<ExpertTicket[]>([
@@ -205,7 +229,7 @@ export default function ExpertCenter({ profile }: ExpertCenterProps) {
                     ? "bg-emerald-500 text-white rounded-br-none" 
                     : "bg-white/5 text-white rounded-bl-none border border-white/10"
                 }`}>
-                  <p>{msg.text}</p>
+                  <div className="space-y-1">{renderMessageText(msg.text)}</div>
                   
                   {/* Speaker audio playback */}
                   {msg.role === "model" && (
